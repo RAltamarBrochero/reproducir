@@ -1,18 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Loop Player</title>
-  <link rel="stylesheet" href="repeat.css">
+  <meta charset="UTF-8" />
+  <title>Video en Bucle</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #player {
+      width: 80%;
+      height: 80%;
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Video Loop Player</h1>
-    <form action="/play" method="get">
-      <input type="text" name="url" placeholder="Enter YouTube video URL" required>
-      <button type="submit">Play Video</button>
-    </form>
-  </div>
+  <div id="player"></div>
+
+  <script>
+    // Carga la API de YouTube
+    let tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    // Reemplaza este ID con el de tu video
+    const VIDEO_ID = "idXn7thMgEU"; // URL: https://youtu.be/idXn7thMgEU
+
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: VIDEO_ID, // Necesario para que funcione el loop
+          controls: 1,
+          modestbranding: 1
+        },
+        events: {
+          onReady: (event) => event.target.playVideo()
+        }
+      });
+    }
+  </script>
 </body>
 </html>
+
+
+// Lo ejecutas con el comando node server.js,prevalece la URL que has introducido en el archivo, mi video de youtube//
